@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>エアコン2027年問題対策キャンペーン</title>
+<style>
+    :root {
+        --blue-950: #053452;
+        --blue-800: #075985;
+        --blue-600: #0b79bd;
+        --blue-100: #e8f5fb;
+        --green-700: #07856c;
+        --green-600: #119c7d;
+        --green-100: #eaf8ef;
+        --ink: #17313f;
+        --muted: #607884;
+        --line: #cfe3e9;
+        --paper: #ffffff;
+        --accent: #f28c1b;
+        --warning: #fff3dd;
+        --shadow: 0 24px 70px rgba(6, 57, 95, 0.17);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        background: #eef6f7;
+    }
+
+    body {
+        margin: 0;
+        padding: 24px;
+        color: var(--ink);
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+        line-height: 1.65;
+        background: linear-gradient(180deg, rgba(11, 121, 189, 0.08), rgba(17, 156, 125, 0.08));
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    .flyer {
+        width: min(100%, 210mm);
+        margin: 0 auto;
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+    }
+
+    .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(280px, 0.98fr);
+        min-height: 330px;
+        background: var(--blue-950);
+        isolation: isolate;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 8px;
+        background: linear-gradient(90deg, var(--blue-600), var(--green-600));
+    }
+
+    .hero-copy {
+        position: relative;
+        z-index: 2;
+        padding: 38px 34px 34px;
+        color: #ffffff;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero h1 {
+        margin: 20px 0 0;
+        font-size: clamp(36px, 5.2vw, 54px);
+        line-height: 1.08;
+        font-weight: 900;
+    }
+
+    .hero h1 .problem {
+        display: block;
+        color: #fff06b;
+    }
+
+    .hero-lead {
+        width: min(100%, 390px);
+        margin: 18px 0 0;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.65;
+    }
+
+    .hero-trust {
+        display: inline-flex;
+        margin-top: 20px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        color: var(--blue-950);
+        font-size: 13px;
+        font-weight: 900;
+        background: #ffffff;
+    }
+
+    .hero-visual {
+        position: relative;
+        min-height: 330px;
+        overflow: hidden;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        height: 100%;
+        min-height: 330px;
+        object-fit: cover;
+        object-position: center 36%;
+        filter: saturate(0.95) contrast(1.05);
+    }
+
+    .hero-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(5, 52, 82, 0.78), rgba(5, 52, 82, 0.18) 42%, rgba(7, 133, 108, 0.26));
+    }
+
+    .price-motion {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .rise-line {
+        position: absolute;
+        right: 26px;
+        bottom: 40px;
+        width: 170px;
+        height: 96px;
+        border-left: 4px solid rgba(255, 240, 107, 0.88);
+        border-bottom: 4px solid rgba(255, 240, 107, 0.88);
+        transform: skew(-10deg);
+    }
+
+    .rise-line::after {
+        content: "UP";
+        position: absolute;
+        top: -18px;
+        right: -10px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        color: var(--blue-950);
+        font-size: 13px;
+        font-weight: 900;
+        background: #fff06b;
+        animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .cost-tag {
+        position: absolute;
+        padding: 8px 11px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 900;
+        background: rgba(242, 140, 27, 0.92);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        animation: floatTag 4s ease-in-out infinite;
+    }
+
+    .cost-tag.one {
+        right: 34px;
+        top: 34px;
+    }
+
+    .cost-tag.two {
+        right: 124px;
+        top: 104px;
+        animation-delay: 0.7s;
+    }
+
+    .cost-tag.three {
+        right: 44px;
+        top: 176px;
+        animation-delay: 1.2s;
+    }
+
+    @keyframes floatTag {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+    }
+
+    .content {
+        padding: 28px 34px 36px;
+    }
+
+    .symptom-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .symptom {
+        min-height: 96px;
+        padding: 17px 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f7fbfa;
+    }
+
+    .symptom strong {
+        display: block;
+        color: var(--green-700);
+        font-size: 21px;
+        line-height: 1.2;
+    }
+
+    .symptom span {
+        display: block;
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    .section {
+        margin-top: 30px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 0 0 16px;
+        color: var(--blue-950);
+        font-size: 23px;
+        line-height: 1.42;
+        font-weight: 900;
+    }
+
+    .section-title::before {
+        content: "";
+        width: 8px;
+        height: 34px;
+        flex: 0 0 auto;
+        margin-top: 3px;
+        border-radius: 3px;
+        background: linear-gradient(180deg, var(--blue-600), var(--green-600));
+    }
+
+    .problem-card {
+        display: grid;
+        grid-template-columns: 1fr 0.88fr;
+        gap: 22px;
+        align-items: stretch;
+        padding: 24px;
+        border: 2px solid #c9e5ef;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #f7fcff, #f4fbf7);
+    }
+
+    .problem-copy p {
+        margin: 0 0 14px;
+        font-size: 15.5px;
+        line-height: 1.75;
+    }
+
+    .risk-box {
+        margin-top: 18px;
+        padding: 15px 17px;
+        border-left: 6px solid var(--accent);
+        color: #4e350c;
+        font-weight: 900;
+        background: var(--warning);
+    }
+
+    .story-steps {
+        display: grid;
+        gap: 12px;
+    }
+
+    .story-step {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 15px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+    }
+
+    .step-no {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 50%;
+        color: #ffffff;
+        font-weight: 900;
+        background: var(--blue-600);
+    }
+
+    .story-step h3 {
+        margin: 0 0 4px;
+        color: var(--blue-950);
+        font-size: 16px;
+    }
+
+    .story-step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .photo-proof {
+        display: grid;
+        grid-template-columns: 1fr 1fr 0.88fr;
+        gap: 14px;
+    }
+
+    .proof-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 178px;
+        border-radius: 10px;
+        background: #dce8eb;
+    }
+
+    .proof-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .proof-card figcaption {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 900;
+        background: rgba(5, 52, 82, 0.88);
+    }
+
+    .proof-card.before figcaption {
+        background: rgba(78, 53, 12, 0.88);
+    }
+
+    .proof-card.after figcaption {
+        background: rgba(7, 133, 108, 0.9);
+    }
+
+    .solution-card {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .proposal {
+        padding: 24px;
+        border-radius: 12px;
+        color: #ffffff;
+        background: linear-gradient(150deg, #075985 0%, #0b79bd 58%, #119c7d 100%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .proposal h3 {
+        margin: 0 0 14px;
+        font-size: 22px;
+        line-height: 1.42;
+    }
+
+    .proposal p {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.72;
+    }
+
+    .benefit-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .benefit {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #ffffff;
+    }
+
+    .benefit-mark {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border-radius: 50%;
+        color: #ffffff;
+        font-weight: 900;
+        background: var(--green-700);
+    }
+
+    .benefit h4 {
+        margin: 0 0 4px;
+        color: var(--blue-950);
+        font-size: 16px;
+    }
+
+    .benefit p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .campaign {
+        display: grid;
+        grid-template-columns: 1fr 250px;
+        gap: 22px;
+        align-items: center;
+        margin-top: 30px;
+        padding: 24px;
+        border: 2px solid rgba(11, 121, 189, 0.18);
+        border-radius: 14px;
+        background: linear-gradient(90deg, rgba(232, 245, 251, 0.98), rgba(234, 248, 239, 0.98));
+    }
+
+    .campaign-kicker {
+        display: inline-flex;
+        margin-bottom: 10px;
+        padding: 6px 12px;
+        border: 1px solid #b9dfd3;
+        border-radius: 999px;
+        color: var(--green-700);
+        font-size: 12px;
+        font-weight: 900;
+        background: #ffffff;
+    }
+
+    .campaign h2 {
+        margin: 0 0 8px;
+        color: var(--blue-950);
+        font-size: 25px;
+        line-height: 1.35;
+    }
+
+    .campaign p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.62;
+    }
+
+    .price-box {
+        display: flex;
+        min-height: 150px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 18px 14px;
+        border: 3px dashed var(--green-700);
+        border-radius: 12px;
+        text-align: center;
+        background: #ffffff;
+    }
+
+    .price-box .type {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+
+    .price {
+        color: var(--accent);
+        font-size: clamp(42px, 6.5vw, 54px);
+        line-height: 1;
+        font-weight: 900;
+    }
+
+    .price span {
+        font-size: 0.42em;
+    }
+
+    .old-price {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.4;
+    }
+
+    .cta {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 22px;
+        align-items: center;
+        margin-top: 26px;
+        padding: 24px;
+        border-radius: 14px;
+        color: #ffffff;
+        background: var(--blue-950);
+    }
+
+    .qr {
+        display: grid;
+        width: 128px;
+        height: 128px;
+        place-items: center;
+        padding: 10px;
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .qr-pattern {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+            linear-gradient(90deg, #111 10px, transparent 10px 17px, #111 17px 24px, transparent 24px 34px, #111 34px 43px, transparent 43px),
+            linear-gradient(#111 10px, transparent 10px 19px, #111 19px 27px, transparent 27px 36px, #111 36px 45px, transparent 45px),
+            repeating-linear-gradient(90deg, #111 0 7px, transparent 7px 14px),
+            repeating-linear-gradient(0deg, transparent 0 9px, #111 9px 15px, transparent 15px 22px);
+        background-position: 0 0, 43px 42px, 8px 52px, 56px 8px;
+        background-size: 58px 58px, 68px 68px, 24px 24px, 28px 28px;
+        opacity: 0.92;
+    }
+
+    .qr-pattern::after {
+        content: "QR";
+        position: absolute;
+        inset: 33%;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--blue-950);
+        color: var(--blue-950);
+        font-size: 14px;
+        font-weight: 900;
+        background: #ffffff;
+    }
+
+    .cta-copy p {
+        margin: 0;
+        font-weight: 900;
+    }
+
+    .phone {
+        display: block;
+        margin: 4px 0 10px;
+        color: #fff06b;
+        font-size: clamp(34px, 6vw, 46px);
+        line-height: 1.05;
+        font-weight: 900;
+    }
+
+    .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .cta-actions span,
+    .cta-actions a {
+        display: inline-flex;
+        min-height: 35px;
+        align-items: center;
+        padding: 7px 13px;
+        border-radius: 999px;
+        color: var(--blue-950);
+        font-size: 13px;
+        font-weight: 900;
+        text-decoration: none;
+        background: #ffffff;
+    }
+
+    .cta-actions a {
+        color: #ffffff;
+        background: var(--green-700);
+    }
+
+    .fine-print {
+        margin: 14px 0 0;
+        color: #dce9ef;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            padding: 0;
+            background: #ffffff;
+        }
+
+        .flyer {
+            width: 210mm;
+            box-shadow: none;
+        }
+
+        .cost-tag,
+        .rise-line::after {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 760px) {
+        body {
+            padding: 12px;
+        }
+
+        .flyer {
+            border-radius: 12px;
+        }
+
+        .hero,
+        .problem-card,
+        .solution-card,
+        .campaign,
+        .cta {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+            padding: 28px 22px 22px;
+        }
+
+        .hero-visual {
+            min-height: 260px;
+        }
+
+        .hero-visual img {
+            min-height: 260px;
+        }
+
+        .content {
+            padding: 22px;
+        }
+
+        .symptom-grid,
+        .photo-proof {
+            grid-template-columns: 1fr;
+        }
+
+        .proof-card {
+            min-height: 220px;
+        }
+
+        .campaign {
+            gap: 18px;
+        }
+
+        .cta {
+            justify-items: center;
+            text-align: center;
+        }
+
+        .cta-actions {
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+    <main class="flyer" aria-label="エアコン2027年問題対策キャンペーンチラシ">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">持ち家ファミリー向け 住宅メンテナンス通信</p>
+                <h1>ご存知ですか？<span class="problem">エアコン2027年問題</span></h1>
+                <p class="hero-lead">買い替えコストが高くなる前に。今あるエアコンを長く、大切に使う準備を始めませんか。</p>
+                <p class="hero-trust">住宅設備のプロが内部まで点検・洗浄します</p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <img src="assets/hero-work.jpg" alt="">
+                <div class="price-motion">
+                    <span class="cost-tag one">買い替え費用 UP?</span>
+                    <span class="cost-tag two">選択肢が減る?</span>
+                    <span class="cost-tag three">故障前の対策</span>
+                    <span class="rise-line"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="symptom-grid" aria-label="こんな症状はありませんか">
+                <div class="symptom">
+                    <strong>効きが弱い</strong>
+                    <span>設定温度を下げても、なかなか涼しくならない</span>
+                </div>
+                <div class="symptom">
+                    <strong>ニオイがする</strong>
+                    <span>つけ始めにカビっぽい空気が出る</span>
+                </div>
+                <div class="symptom">
+                    <strong>電気代が心配</strong>
+                    <span>夏冬の電気代を少しでも抑えたい</span>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="problem-title">
+                <h2 class="section-title" id="problem-title">エアコン2027年問題。壊れてから慌てると、家計への負担が大きくなるかもしれません。</h2>
+                <div class="problem-card">
+                    <div class="problem-copy">
+                        <p>2027年度から、家庭用エアコンの省エネ基準がより厳しくなる予定です。基準対応機種が中心になることで、低価格帯モデルの選択肢が減る可能性があります。</p>
+                        <p>数年後に急に故障した場合、希望の価格帯で選びにくくなり、想定以上の買い替え費用につながることもあります。</p>
+                        <div class="risk-box">だからこそ今、買い替えの前に「今あるエアコンを長持ちさせる」対策が大切です。</div>
+                    </div>
+                    <div class="story-steps">
+                        <article class="story-step">
+                            <span class="step-no">1</span>
+                            <div>
+                                <h3>まずは2027年問題を知る</h3>
+                                <p>今後、買い替え時の選択肢や価格帯が変わる可能性があります。</p>
+                            </div>
+                        </article>
+                        <article class="story-step">
+                            <span class="step-no">2</span>
+                            <div>
+                                <h3>今あるエアコンを大切に使う</h3>
+                                <p>内部汚れを減らし、効率低下や負荷を抑えることが対策になります。</p>
+                            </div>
+                        </article>
+                        <article class="story-step">
+                            <span class="step-no">3</span>
+                            <div>
+                                <h3>今回はキャンペーンで対策</h3>
+                                <p>プロの洗浄で、買い替え前にできるメンテナンスをご提案します。</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="photo-title">
+                <h2 class="section-title" id="photo-title">実際の汚れと洗浄後の変化を、写真でご確認ください。</h2>
+                <div class="photo-proof">
+                    <figure class="proof-card before">
+                        <img src="assets/before-dirty.jpg" alt="洗浄前のエアコン内部">
+                        <figcaption>洗浄前</figcaption>
+                    </figure>
+                    <figure class="proof-card after">
+                        <img src="assets/after-clean.jpg" alt="洗浄後のエアコン内部">
+                        <figcaption>洗浄後</figcaption>
+                    </figure>
+                    <figure class="proof-card water">
+                        <img src="assets/dirty-water.jpg" alt="エアコンクリーニングで回収した汚水">
+                        <figcaption>回収した汚れ</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="solution-title">
+                <h2 class="section-title" id="solution-title">じゃあどうすれば？ 今あるエアコンを清潔に保ち、大事に使うことが第一歩です。</h2>
+                <div class="solution-card">
+                    <div class="proposal">
+                        <h3>プロの分解洗浄で、エアコン本来の力を取り戻す。</h3>
+                        <p>見える部分だけでなく、熱交換器・送風ファン・吹き出し口の奥まで洗浄。故障予防と快適さの両面から、住まいのプロとしてご提案します。</p>
+                    </div>
+                    <div class="benefit-list">
+                        <article class="benefit">
+                            <span class="benefit-mark">1</span>
+                            <div>
+                                <h4>電気代のムダを抑える</h4>
+                                <p>汚れによる目詰まりを解消し、冷暖房効率の低下を防ぎます。</p>
+                            </div>
+                        </article>
+                        <article class="benefit">
+                            <span class="benefit-mark">2</span>
+                            <div>
+                                <h4>故障リスクを減らす</h4>
+                                <p>内部の負荷を軽くし、今あるエアコンを長持ちさせやすくします。</p>
+                            </div>
+                        </article>
+                        <article class="benefit">
+                            <span class="benefit-mark">3</span>
+                            <div>
+                                <h4>カビ・ニオイをすっきり</h4>
+                                <p>吹き出す空気の不快感を抑え、家族が過ごす空間を清潔に。</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="campaign" aria-labelledby="campaign-title">
+                <div>
+                    <span class="campaign-kicker">2027年問題対策として開催</span>
+                    <h2 id="campaign-title">エアコン寿命延命キャンペーン</h2>
+                    <p>家庭用壁掛けエアコン1台から対応。複数台、年式が古い機種、お掃除機能付きもご相談ください。</p>
+                </div>
+                <div class="price-box">
+                    <span class="type">家庭用壁掛けタイプ 1台</span>
+                    <strong class="price">9,800<span>円税込〜</span></strong>
+                    <span class="old-price">通常価格 13,200円税込のところ</span>
+                </div>
+            </section>
+
+            <section class="cta" aria-label="お問い合わせ">
+                <div class="qr" aria-label="QRコード設置スペース">
+                    <div class="qr-pattern" role="img" aria-label="QRコードのダミー画像"></div>
+                </div>
+                <div class="cta-copy">
+                    <p>お問い合わせ・ご予約はこちら</p>
+                    <strong class="phone">0120-XXX-XXX</strong>
+                    <div class="cta-actions">
+                        <span>受付 9:00〜18:00</span>
+                        <span>水曜定休</span>
+                        <a href="#">LINEで簡単お見積り</a>
+                    </div>
+                    <p class="fine-print">※価格は目安です。機種・設置状況・汚れ具合により追加費用が発生する場合があります。作業前に内容と金額をご説明します。</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
